@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bộ sưu tập - FashionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Menu điều hướng giống giaodien -->
+    <nav class="bg-white shadow-sm mb-4">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+        <a href="index.html" class="text-xl font-bold text-pink-600">FashionHub</a>
+        <div class="flex gap-6 items-center">
+            <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold">Trang chủ</a>
+            <a href="product.html" class="text-gray-700 hover:text-pink-600 font-semibold">Sản phẩm</a>
+            <a href="collection.html" class="text-gray-700 hover:text-pink-600 font-semibold">Bộ sưu tập</a>
+            <a href="aboutus.html" class="text-gray-700 hover:text-pink-600 font-semibold">Về chúng tôi</a>
+            <a href="login.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="login-link">Đăng nhập</a>
+            <a href="register.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="register-link">Đăng ký</a>
+            <span id="user-name" class="font-bold text-pink-600 ml-4 hidden"></span>
+            <button id="logout-btn" class="bg-pink-500 text-white px-3 py-1 rounded font-semibold text-sm hover:bg-pink-600 ml-2 hidden">Đăng xuất</button>
+        </div>
+    </div>
+    </nav>
+
+    <!-- Bộ sưu tập -->
+    <section class="max-w-7xl mx-auto px-4 py-8">
+        <h2 class="text-2xl font-bold text-gray-800 mb-8 text-center">Bộ Sưu Tập FashionHub</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Bộ sưu tập mùa hè/mùa đông -->
+            <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+                <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=400&q=80" alt="Mùa hè/mùa đông" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="font-bold text-lg text-pink-600 mb-2">Bộ sưu tập mùa hè/mùa đông</h3>
+                <p class="text-gray-600 mb-4 text-center">Khám phá những thiết kế nổi bật cho mùa hè năng động và mùa đông ấm áp, phù hợp mọi phong cách.</p>
+                <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded font-semibold hover:bg-pink-600">Xem ngay</a>
+            </div>
+            <!-- Bộ sưu tập áo thun, quần jeans, đầm, phụ kiện -->
+            <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+                <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80" alt="Áo thun, quần jeans, đầm, phụ kiện" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="font-bold text-lg text-pink-600 mb-2">Bộ sưu tập Áo thun, Quần jeans, Đầm, Phụ kiện</h3>
+                <p class="text-gray-600 mb-4 text-center">Tổng hợp các sản phẩm thời trang hot nhất: áo thun trẻ trung, quần jeans cá tính, đầm nữ tính và phụ kiện sành điệu.</p>
+                <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded font-semibold hover:bg-pink-600">Khám phá</a>
+            </div>
+            <!-- Bộ sưu tập “Bán chạy”, “Yêu thích”, “Mới về” -->
+            <div class="bg-white rounded-xl shadow p-6 flex flex-col items-center">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" alt="Bán chạy, Yêu thích, Mới về" class="w-full h-40 object-cover rounded mb-4">
+                <h3 class="font-bold text-lg text-pink-600 mb-2">Bộ sưu tập “Bán chạy”, “Yêu thích”, “Mới về”</h3>
+                <p class="text-gray-600 mb-4 text-center">Những sản phẩm được khách hàng lựa chọn nhiều nhất, yêu thích nhất và các mẫu mới cập nhật liên tục.</p>
+                <a href="#" class="bg-pink-500 text-white px-4 py-2 rounded font-semibold hover:bg-pink-600">Xem bộ sưu tập</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // Hiển thị tên người dùng và nút đăng xuất
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const userName = document.getElementById('user-name');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginLink = document.getElementById('login-link');
+    const registerLink = document.getElementById('register-link');
+
+    if (currentUser) {
+        userName.textContent = currentUser.fullname;
+        userName.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        loginLink.classList.add('hidden');
+        registerLink.classList.add('hidden');
+    }
+
+    logoutBtn.addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = "login.html";
+    });
+    </script>
+</body>
+</html>

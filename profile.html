@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hồ sơ của bạn - FashionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+        }
+        .profile-container {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            padding: 40px 32px 32px 32px;
+            max-width: 420px;
+            width: 100%;
+            margin: 40px auto;
+        }
+        .profile-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e11d48;
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .profile-info {
+            margin-bottom: 18px;
+            font-size: 1.1rem;
+            color: #374151;
+        }
+        .profile-label {
+            font-weight: 600;
+            color: #e11d48;
+        }
+        .profile-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #e11d48 0%, #f472b6 100%);
+            color: #fff;
+            font-weight: 700;
+            padding: 12px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 8px;
+        }
+        .profile-btn:hover {
+            background: linear-gradient(90deg, #be185d 0%, #f472b6 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-title">Hồ sơ của bạn</div>
+        <div id="profile-content">
+            <!-- Thông tin người dùng sẽ được hiển thị ở đây -->
+        </div>
+        <button class="profile-btn" id="edit-btn">Thay đổi thông tin</button>
+        <button class="profile-btn" id="change-pass-btn" style="margin-top:10px;">Đổi mật khẩu</button>
+        <button class="profile-btn" id="back-btn" style="background:#e5e7eb;color:#374151;margin-top:10px;">Quay về trang chủ</button>
+        <button class="profile-btn" id="logout-btn" style="margin-top:10px;">Đăng xuất</button>
+    </div>
+    <script>
+        // Lấy thông tin người dùng từ localStorage
+        let currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        const profileContent = document.getElementById('profile-content');
+        const editBtn = document.getElementById('edit-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const changePassBtn = document.getElementById('change-pass-btn');
+        const backBtn = document.getElementById('back-btn');
+
+        function renderProfile() {
+            if (currentUser) {
+                profileContent.innerHTML = `
+                    <div class="profile-info"><span class="profile-label">Họ và tên:</span> ${currentUser.fullname}</div>
+                    <div class="profile-info"><span class="profile-label">Email:</span> ${currentUser.email}</div>
+                `;
+                editBtn.style.display = "block";
+                logoutBtn.style.display = "block";
+                changePassBtn.style.display = "block";
+                backBtn.style.display = "block";
+            } else {
+                profileContent.innerHTML = `<div class="text-red-500 text-center">Bạn chưa đăng nhập. <a href="login.html" class="profile-label">Đăng nhập ngay</a></div>`;
+                editBtn.style.display = "none";
+                logoutBtn.style.display = "none";
+                changePassBtn.style.display = "none";
+                backBtn.style.display = "none";
+            }
+        }
+
+        renderProfile();
+
+        // Đăng xuất
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            window.location.href = "login.html";
+        });
+
+        // Thay đổi thông tin
+        editBtn.addEventListener('click', function() {
+            if (!currentUser) return;
+            profileContent.innerHTML = `
+                <form id="edit-form">
+                    <label class="profile-label" for="edit-fullname">Họ và tên:</label>
+                    <input type="text" id="edit-fullname" class="profile-input" value="${currentUser.fullname}" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #e5e7eb;">
+                    <label class="profile-label" for="edit-email">Email:</label>
+                    <input type="email" id="edit-email" class="profile-input" value="${currentUser.email}" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #e5e7eb;" disabled>
+                    <button type="submit" class="profile-btn">Lưu thay đổi</button>
+                    <button type="button" id="cancel-btn" class="profile-btn" style="background:#e5e7eb;color:#374151;margin-top:8px;">Hủy</button>
+                </form>
+            `;
+            editBtn.style.display = "none";
+            logoutBtn.style.display = "none";
+            changePassBtn.style.display = "none";
+            backBtn.style.display = "none";
+
+            document.getElementById('edit-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const newFullname = document.getElementById('edit-fullname').value.trim();
+                if (newFullname) {
+                    currentUser.fullname = newFullname;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    renderProfile();
+                    alert('Cập nhật thành công!');
+                }
+            });
+
+            document.getElementById('cancel-btn').addEventListener('click', function() {
+                renderProfile();
+            });
+        });
+
+        // Quay về trang chủ
+        backBtn.addEventListener('click', function() {
+            window.location.href = "index.html";
+        });
+
+        // Đổi mật khẩu
+        changePassBtn.addEventListener('click', function() {
+            if (!currentUser) return;
+            profileContent.innerHTML = `
+                <form id="change-pass-form">
+                    <label class="profile-label" for="old-pass">Mật khẩu hiện tại:</label>
+                    <input type="password" id="old-pass" class="profile-input" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #e5e7eb;" required>
+                    <label class="profile-label" for="new-pass">Mật khẩu mới:</label>
+                    <input type="password" id="new-pass" class="profile-input" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #e5e7eb;" required>
+                    <label class="profile-label" for="confirm-pass">Nhập lại mật khẩu mới:</label>
+                    <input type="password" id="confirm-pass" class="profile-input" style="width:100%;padding:8px;margin-bottom:12px;border-radius:6px;border:1px solid #e5e7eb;" required>
+                    <button type="submit" class="profile-btn">Lưu mật khẩu</button>
+                    <button type="button" id="cancel-pass-btn" class="profile-btn" style="background:#e5e7eb;color:#374151;margin-top:8px;">Hủy</button>
+                </form>
+            `;
+            editBtn.style.display = "none";
+            logoutBtn.style.display = "none";
+            changePassBtn.style.display = "none";
+            backBtn.style.display = "none";
+
+            document.getElementById('change-pass-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const oldPass = document.getElementById('old-pass').value;
+                const newPass = document.getElementById('new-pass').value;
+                const confirmPass = document.getElementById('confirm-pass').value;
+
+                if (oldPass !== currentUser.password) {
+                    alert('Mật khẩu hiện tại không đúng!');
+                    return;
+                }
+                if (newPass.length < 6) {
+                    alert('Mật khẩu mới phải có ít nhất 6 ký tự!');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    alert('Mật khẩu mới nhập lại không khớp!');
+                    return;
+                }
+
+                // Cập nhật mật khẩu trong danh sách users
+                let users = JSON.parse(localStorage.getItem('users')) || [];
+                const idx = users.findIndex(u => u.email === currentUser.email);
+                if (idx !== -1) {
+                    users[idx].password = newPass;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                currentUser.password = newPass;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                alert('Đổi mật khẩu thành công!');
+                renderProfile();
+            });
+
+            document.getElementById('cancel-pass-btn').addEventListener('click', function() {
+                renderProfile();
+            });
+        });
+    </script>
+</body>
+</html>

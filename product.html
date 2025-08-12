@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Sản phẩm - FashionHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Menu điều hướng -->
+    <nav class="bg-white shadow-sm mb-4">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+            <a href="index.html" class="text-xl font-bold text-pink-600">FashionHub</a>
+            <div class="flex gap-6 items-center">
+                <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold">Trang chủ</a>
+                <a href="product.html" class="text-gray-700 hover:text-pink-600 font-semibold">Sản phẩm</a>
+                <a href="collection.html" class="text-gray-700 hover:text-pink-600 font-semibold">Bộ sưu tập</a>
+                <a href="aboutus.html" class="text-gray-700 hover:text-pink-600 font-semibold">Về chúng tôi</a>
+                <a href="login.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="login-link">Đăng nhập</a>
+                <a href="register.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="register-link">Đăng ký</a>
+                <span id="user-name" class="font-bold text-pink-600 ml-4 hidden"></span>
+                <button id="logout-btn" class="bg-pink-500 text-white px-3 py-1 rounded font-semibold text-sm hover:bg-pink-600 ml-2 hidden">Đăng xuất</button>
+            </div>
+        </div>
+    </nav>
+    <!-- Danh sách sản phẩm -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800">Danh sách sản phẩm</h2>
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Sản phẩm sẽ được render ở đây -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg z-50 transform translate-x-full transition-transform duration-300">
+        <div class="flex justify-between items-center p-4 border-b">
+            <h3 class="text-lg font-bold text-pink-600">Giỏ hàng</h3>
+            <button id="close-cart" class="text-gray-500 hover:text-pink-600 text-xl">&times;</button>
+        </div>
+        <div id="cart-items" class="p-4 overflow-y-auto h-[calc(100%-120px)]"></div>
+        <div class="p-4 border-t">
+            <button id="checkout-btn" class="bg-pink-500 text-white w-full py-2 rounded font-semibold hover:bg-pink-600">Thanh toán</button>
+        </div>
+    </div>
+    <button id="open-cart" class="fixed bottom-8 right-8 bg-pink-500 text-white px-4 py-3 rounded-full shadow-lg hover:bg-pink-600 z-50 flex items-center gap-2">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cart-count">0</span>
+    </button>
+
+    <!-- Thêm popup thanh toán đẹp sau phần Cart Sidebar -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 invisible opacity-0 transition-all duration-300">
+        <div class="bg-white rounded-xl p-8 w-full max-w-md shadow-lg relative">
+            <button id="close-modal" class="absolute top-4 right-4 text-gray-500 hover:text-pink-600 text-xl">&times;</button>
+            <h3 class="text-xl font-bold mb-4 text-pink-600 text-center">Thông tin thanh toán</h3>
+            <form id="checkout-form" class="space-y-4">
+                <input type="text" id="customer-name" required placeholder="Họ và tên" class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                <input type="text" id="customer-phone" required placeholder="Số điện thoại" class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                <input type="email" id="customer-email" required placeholder="Email" class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                <input type="text" id="customer-address" required placeholder="Địa chỉ nhận hàng" class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                <button type="submit" class="bg-pink-500 text-white px-6 py-2 rounded font-semibold hover:bg-pink-600 w-full">Xác nhận thanh toán</button>
+            </form>
+            <div id="order-success" class="text-green-600 mt-4 hidden text-center">Đặt hàng thành công! Cảm ơn bạn.</div>
+        </div>
+    </div>
+
+    <script>
+    // Hiển thị sản phẩm
+    function renderProducts() {
+        const products = JSON.parse(localStorage.getItem('products')) || [];
+        const container = document.getElementById('product-list');
+        container.innerHTML = '';
+        products.forEach((p, idx) => {
+            container.innerHTML += `
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition relative product-card">
+                ${p.favorite ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded font-bold">Yêu thích</span>` : ''}
+                <img src="${p.image || 'https://via.placeholder.com/300x300?text=No+Image'}" alt="${p.name}" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="font-semibold text-base text-gray-800 mb-1">${p.name}</h3>
+                    <div class="flex items-center mb-2">
+                        <span class="text-yellow-400 mr-1"><i class="fas fa-star"></i></span>
+                        <span class="text-gray-700 text-sm">${p.rating || '4.9'}</span>
+                        <span class="text-gray-500 text-xs ml-2">${p.location || 'TP. Hồ Chí Minh'}</span>
+                    </div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="text-pink-600 font-bold text-lg">${Number(p.price).toLocaleString()}đ</span>
+                        ${p.oldPrice ? `<span class="text-gray-400 line-through text-sm">${Number(p.oldPrice).toLocaleString()}đ</span>` : ''}
+                        ${p.discount ? `<span class="bg-yellow-400 text-white text-xs px-2 py-1 rounded">${p.discount}</span>` : ''}
+                    </div>
+                    ${p.voucher ? `<div class="mb-2"><span class="bg-orange-500 text-white text-xs px-2 py-1 rounded">${p.voucher}</span></div>` : ''}
+                    <button class="bg-pink-500 text-white px-3 py-1 rounded font-semibold text-sm hover:bg-pink-600 add-to-cart-btn" data-idx="${idx}">Thêm vào giỏ</button>
+                </div>
+            </div>
+            `;
+        });
+        // Gán sự kiện cho nút "Thêm vào giỏ"
+        setTimeout(() => {
+            document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                btn.onclick = function() {
+                    addToCart(parseInt(btn.getAttribute('data-idx')));
+                };
+            });
+        }, 0);
+    }
+    renderProducts();
+
+    // Hiển thị tên người dùng và nút đăng xuất
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const userName = document.getElementById('user-name');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginLink = document.getElementById('login-link');
+    const registerLink = document.getElementById('register-link');
+
+    if (currentUser) {
+        userName.textContent = currentUser.fullname;
+        userName.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        loginLink.classList.add('hidden');
+        registerLink.classList.add('hidden');
+    }
+
+    logoutBtn.addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('cart');
+        userName.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        loginLink.classList.remove('hidden');
+        registerLink.classList.remove('hidden');
+    });
+
+    // Thêm sản phẩm mẫu nếu chưa có dữ liệu
+    if (!localStorage.getItem('products')) {
+        const sampleProducts = [
+            {
+                name: "SET ÁO BẸT VAI BÈO BO EO CHUN LUN",
+                price: 151050,
+                oldPrice: 335000,
+                discount: "-55%",
+                favorite: true,
+                rating: "4.9",
+
+
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mc4sawszyhki8c.webp"
+            },
+            {
+                name: "Bộ Quần Áo Nam A Đi Đét In LOGO Dập Cao Su Nổi",
+                price: 95000,
+                oldPrice: 190000,
+                discount: "-50%",
+                rating: "4.2",
+                
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m0xatbcgwrane0"
+            },
+            {
+                name: "FHPA Bộ Đồ Ngủ Nữ May Cotton Dots Polka Rainbow",
+                price: 108836,
+                oldPrice: 160000,
+                discount: "-32%",
+                rating: "4.9",
+                
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mcashiivncyr6c.webp"
+            },
+            {
+                name: "YUKSTORE-SET HAI DÂY QUẦN SUÔNG DÀI ỐNG RỘNG",
+                price: 340000,
+                oldPrice: 430000,
+                discount: "-21%",
+                rating: "4.8",
+                
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-mbz8lx1nx6ry34.webp"
+            },
+            {
+                name: "Bộ Quần Áo Polo Cao Cấp Chất Giố Ố Dạng",
+                price: 152000,
+                oldPrice: 330000,
+                discount: "-54%",
+                favorite: true,
+                rating: "4.9",
+                
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7r98o-lx2w3qkvvd2159"
+            },
+            {
+                name: "Set Bộ Thể Thao Cộc Tay In Chữ Kiểu Điện",
+                price: 23000,
+                oldPrice: 35000,
+                discount: "-34%",
+                favorite: true,
+                rating: "4.0",
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-m9lbizq7d1z88a.webp"
+            },
+            {
+                name: "Bộ Quần Áo AASTU FLAG Logo Thêu Xù Chất Cotton",
+                price: 65000,
+                oldPrice: 120000,
+                discount: "-45%",
+                rating: "4.3",
+                
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-malied5eqaqgcb.webp"
+            },
+            {
+                name: "Bigsize 55-100kg| Áo trẻ em vải xòe lượn",
+                price: 31700,
+                oldPrice: 48000,
+                discount: "-34%",
+                rating: "5.0",
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ra0g-ma3n018abzoue9.webp"
+            },
+            {
+                name: "Đồ bộ thun mẫu PHÔNG BAT",
+                price: 35640,
+                oldPrice: 50000,
+                discount: "-29%",
+                rating: "4.8",
+                image: "https://down-vn.img.susercontent.com/file/vn-11134207-7ras8-m3jgedd8oczg1b.webp"
+            },
+            {
+                name: "SET BỘ QUẦN SUÔNG TRƠN PHỐI ÁO",
+                price: 83000,
+                oldPrice: 180000,
+                discount: "-53%",
+                favorite: true,
+                rating: "4.8",
+                image: "https://down-vn.img.susercontent.com/file/sg-11134201-7raty-maa4op45f3c32c.webp"
+            }
+        ];
+        localStorage.setItem('products', JSON.stringify(sampleProducts));
+    }
+
+    // Giỏ hàng
+    function getCart() {
+        return JSON.parse(localStorage.getItem('cart')) || [];
+    }
+    function setCart(cart) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+    }
+    function addToCart(idx) {
+        const products = JSON.parse(localStorage.getItem('products')) || [];
+        let cart = getCart();
+        const prod = products[idx];
+        const found = cart.find(item => item.name === prod.name);
+        if (found) {
+            found.qty = (found.qty || found.quantity || 0) + 1;
+        } else {
+            cart.push({ ...prod, qty: 1 });
+        }
+        setCart(cart);
+        renderCartSidebar();
+    }
+    function updateCartCount() {
+        const cart = getCart();
+        document.getElementById('cart-count').textContent = cart.reduce((sum, item) => sum + (item.quantity || item.qty || 0), 0);
+    }
+    updateCartCount();
+
+    // Hiển thị giỏ hàng sidebar
+    function renderCartSidebar() {
+        const cartSidebar = document.getElementById('cart-sidebar');
+        const cartItemsDiv = document.getElementById('cart-items');
+        let cart = getCart();
+        if (!cartItemsDiv) return;
+        if (cart.length === 0) {
+            cartItemsDiv.innerHTML = '<div class="text-center text-gray-500 mt-8">Giỏ hàng trống.</div>';
+            return;
+        }
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const price = Number(item.price);
+            total += price * (item.qty || item.quantity || 0);
+            html += `
+                <div class="flex items-center py-4 border-b" data-idx="${idx}">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                    <div class="ml-4 flex-grow">
+                        <h4 class="font-medium text-gray-800">${item.name}</h4>
+                        <div class="flex justify-between items-center mt-1">
+                            <span class="text-pink-500">${Number(item.price).toLocaleString()}đ</span>
+                            <div class="flex items-center">
+                                <button class="decrease-quantity text-gray-500 hover:text-pink-500 px-2">
+                                    <i class="fas fa-minus text-xs"></i>
+                                </button>
+                                <span class="mx-2">${item.qty || item.quantity || 0}</span>
+                                <button class="increase-quantity text-gray-500 hover:text-pink-500 px-2">
+                                    <i class="fas fa-plus text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="remove-item ml-4 text-gray-500 hover:text-red-500">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `;
+        });
+        html += `<div class="text-right font-bold text-pink-600 mt-4">Tổng: ${total.toLocaleString()}đ</div>`;
+        cartItemsDiv.innerHTML = html;
+
+        // Sự kiện tăng/giảm/xóa
+        document.querySelectorAll('.decrease-quantity').forEach(btn => {
+            btn.onclick = function() {
+                const idx = btn.closest('[data-idx]').getAttribute('data-idx');
+                let cart = getCart();
+                if (cart[idx].qty > 1) {
+                    cart[idx].qty -= 1;
+                } else {
+                    cart.splice(idx, 1);
+                }
+                setCart(cart);
+                renderCartSidebar();
+            };
+        });
+        document.querySelectorAll('.increase-quantity').forEach(btn => {
+            btn.onclick = function() {
+                const idx = btn.closest('[data-idx]').getAttribute('data-idx');
+                let cart = getCart();
+                cart[idx].qty += 1;
+                setCart(cart);
+                renderCartSidebar();
+            };
+        });
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.onclick = function() {
+                const idx = btn.closest('[data-idx]').getAttribute('data-idx');
+                let cart = getCart();
+                cart.splice(idx, 1);
+                setCart(cart);
+                renderCartSidebar();
+            };
+        });
+    }
+
+    // Mở/đóng giỏ hàng sidebar
+    document.getElementById('open-cart').onclick = function() {
+        document.getElementById('cart-sidebar').style.transform = 'translateX(0)';
+        renderCartSidebar();
+    };
+    document.getElementById('close-cart').onclick = function() {
+        document.getElementById('cart-sidebar').style.transform = 'translateX(100%)';
+    };
+
+    // Thanh toán
+    document.getElementById('checkout-btn').onclick = function() {
+        document.getElementById('checkout-modal').classList.remove('invisible', 'opacity-0');
+        document.getElementById('checkout-modal').classList.add('visible', 'opacity-100');
+    };
+    document.getElementById('close-modal').onclick = function() {
+        document.getElementById('checkout-modal').classList.add('invisible', 'opacity-0');
+        document.getElementById('checkout-modal').classList.remove('visible', 'opacity-100');
+        document.getElementById('order-success').classList.add('hidden');
+    };
+    document.getElementById('checkout-form').onsubmit = function(e) {
+        e.preventDefault();
+        const name = document.getElementById('customer-name').value.trim();
+        const phone = document.getElementById('customer-phone').value.trim();
+        const email = document.getElementById('customer-email').value.trim();
+        const address = document.getElementById('customer-address').value.trim();
+        let cart = getCart();
+
+        if (!name || !phone || !email || !address || cart.length === 0) {
+            alert('Vui lòng nhập đầy đủ thông tin và kiểm tra giỏ hàng!');
+            return;
+        }
+        const order = {
+            customer: { name, phone, email, address },
+            items: cart,
+            date: new Date().toLocaleString()
+        };
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        orders.push(order);
+        localStorage.setItem('orders', JSON.stringify(orders));
+        document.getElementById('order-success').classList.remove('hidden');
+        localStorage.removeItem('cart');
+        updateCartCount();
+        renderCartSidebar();
+        setTimeout(() => {
+            document.getElementById('checkout-modal').classList.add('invisible', 'opacity-0');
+            document.getElementById('checkout-modal').classList.remove('visible', 'opacity-100');
+            document.getElementById('order-success').classList.add('hidden');
+            document.getElementById('cart-sidebar').style.transform = 'translateX(100%)';
+        }, 2000);
+        this.reset();
+    };
+
+    // Hiển thị giỏ hàng khi load trang
+    renderCartSidebar();
+    updateCartCount();
+</script>
+</body>
+</html>

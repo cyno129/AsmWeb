@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Về chúng tôi - FashionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Menu điều hướng giống giaodien -->
+    <nav class="bg-white shadow-sm mb-4">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+            <a href="index.html" class="text-xl font-bold text-pink-600">FashionHub</a>
+            <div class="flex gap-6 items-center">
+                <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold">Trang chủ</a>
+                <a href="product.html" class="text-gray-700 hover:text-pink-600 font-semibold">Sản phẩm</a>
+                <a href="collection.html" class="text-gray-700 hover:text-pink-600 font-semibold">Bộ sưu tập</a>
+                <a href="aboutus.html" class="text-gray-700 hover:text-pink-600 font-semibold">Về chúng tôi</a>
+                <a href="login.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="login-link">Đăng nhập</a>
+                <a href="register.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="register-link">Đăng ký</a>
+                <span id="user-name" class="font-bold text-pink-600 ml-4 hidden"></span>
+                <button id="logout-btn" class="bg-pink-500 text-white px-3 py-1 rounded font-semibold text-sm hover:bg-pink-600 ml-2 hidden">Đăng xuất</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Giới thiệu về FashionHub -->
+    <section class="max-w-4xl mx-auto bg-white rounded-xl shadow p-8 my-8">
+        <h2 class="text-3xl font-bold text-pink-600 mb-6 text-center">Về chúng tôi</h2>
+        <div class="space-y-8">
+            <!-- Giới thiệu ngắn gọn -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">FashionHub – Sứ mệnh & Giá trị</h3>
+                <p class="text-gray-600">FashionHub là nền tảng thời trang hiện đại, mang đến cho khách hàng những sản phẩm chất lượng, hợp xu hướng với giá trị cốt lõi là sự sáng tạo, tận tâm và uy tín. Chúng tôi hướng tới mục tiêu trở thành lựa chọn hàng đầu của giới trẻ Việt Nam.</p>
+            </div>
+            <!-- Lịch sử hình thành -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Lịch sử hình thành & Phát triển</h3>
+                <ul class="list-disc pl-6 text-gray-600">
+                    <li>2018: FashionHub ra đời với cửa hàng đầu tiên tại TP. Hà Nội.</li>
+                    <li>2020: Mở rộng hệ thống online, phục vụ khách hàng toàn quốc.</li>
+                    <li>2022: Đạt mốc 100.000 khách hàng, hợp tác với nhiều thương hiệu lớn.</li>
+                </ul>
+            </div>
+            <!-- Đội ngũ sáng lập -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Đội ngũ sáng lập</h3>
+                <div class="flex flex-wrap gap-6 items-center">
+                    <div class="flex flex-col items-center">
+                        <img src="https://64.media.tumblr.com/79659f7db1f6d4793e61cb1bb9d4c4e0/c4e4546258118279-97/s640x960/f438231becf594e7c200752071720b2b935b5726.jpg" alt="Founder" class="w-20 h-20 rounded-full mb-2 shadow">
+                        <span class="font-bold text-gray-700">Nguyễn Công Duy</span>
+                        <span class="text-gray-500 text-sm">CEO & Nhà sáng lập</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <img src="https://i.pinimg.com/736x/e1/78/81/e178814bc79ee25c08cf069144ebe98f.jpg" alt="Co-Founder" class="w-20 h-20 rounded-full mb-2 shadow">
+                        <span class="font-bold text-gray-700">gncyno</span>
+                        <span class="text-gray-500 text-sm">Giám đốc sáng tạo</span>
+                    </div>
+                </div>
+                <p class="text-gray-600 mt-4">Đội ngũ FashionHub là những người trẻ đầy nhiệt huyết, có kinh nghiệm trong lĩnh vực thời trang và công nghệ, luôn đặt khách hàng làm trung tâm.</p>
+            </div>
+            <!-- Cam kết chất lượng -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Cam kết chất lượng</h3>
+                <p class="text-gray-600">FashionHub cam kết cung cấp sản phẩm chính hãng, kiểm duyệt kỹ lưỡng, dịch vụ khách hàng tận tâm, đổi trả linh hoạt và bảo mật thông tin tuyệt đối.</p>
+            </div>
+            <!-- Thành tựu nổi bật -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Thành tựu nổi bật</h3>
+                <ul class="list-disc pl-6 text-gray-600">
+                    <li>Giải thưởng “Thương hiệu thời trang trẻ sáng tạo” năm 2022.</li>
+                    <li>Đối tác chiến lược với 20+ thương hiệu thời trang lớn.</li>
+                    <li>Hơn 200.000 khách hàng tin tưởng sử dụng dịch vụ.</li>
+                </ul>
+            </div>
+            <!-- Thông tin liên hệ -->
+            <div>
+                <h3 class="text-xl font-semibold text-gray-800 mb-2">Thông tin liên hệ</h3>
+                <div class="space-y-2 text-gray-600">
+                    <div><i class="fas fa-map-marker-alt text-pink-500 mr-2"></i> 123 , Cầu Giấy, TP. Hà Nội</div>
+                    <div><i class="fas fa-envelope text-pink-500 mr-2"></i> contact@fashionhub.vn</div>
+                    <div><i class="fas fa-phone text-pink-500 mr-2"></i> 999 999 999</div>
+                    <div>
+                        <i class="fab fa-facebook text-pink-500 mr-2"></i>
+                        <a href="#" class="hover:underline">facebook.com/fashionhub</a>
+                        <i class="fab fa-instagram text-pink-500 ml-4 mr-2"></i>
+                        <a href="#" class="hover:underline">instagram.com/fashionhub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+    // Hiển thị tên người dùng và nút đăng xuất
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const userName = document.getElementById('user-name');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginLink = document.getElementById('login-link');
+    const registerLink = document.getElementById('register-link');
+
+    if (currentUser) {
+        userName.textContent = currentUser.fullname;
+        userName.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        loginLink.classList.add('hidden');
+        registerLink.classList.add('hidden');
+    }
+
+    logoutBtn.addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = "login.html";
+    });
+    </script>
+</body>
+</html>

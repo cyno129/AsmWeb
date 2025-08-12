@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - FashionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .login-container {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            padding: 48px 36px 36px 36px;
+            max-width: 400px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+        }
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto 18px auto;
+        }
+        .login-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #e11d48;
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        .login-label {
+            color: #374151;
+            font-weight: 500;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .login-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 1rem;
+            transition: border 0.2s;
+            background: #f9fafb;
+        }
+        .login-input:focus {
+            border-color: #e11d48;
+            outline: none;
+            box-shadow: 0 0 0 2px #fbcfe8;
+            background: #fff;
+        }
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(90deg, #e11d48 0%, #f472b6 100%);
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 0;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 2px 8px rgba(225,29,72,0.08);
+        }
+        .login-btn:hover {
+            background: linear-gradient(90deg, #be185d 0%, #f472b6 100%);
+            transform: translateY(-2px) scale(1.02);
+        }
+        .login-link {
+            color: #e11d48;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .login-link:hover {
+            color: #be185d;
+            text-decoration: underline;
+        }
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.97rem;
+        }
+        .login-divider {
+            margin: 24px 0 16px 0;
+            text-align: center;
+            color: #d1d5db;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        .login-divider:before, .login-divider:after {
+            content: "";
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: #e5e7eb;
+            vertical-align: middle;
+            margin: 0 8px;
+        }
+        .login-socials {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .login-social-btn {
+            border: none;
+            background: #f9fafb;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #e11d48;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .login-social-btn:hover {
+            background: #fbcfe8;
+            color: #be185d;
+        }
+        .login-error {
+            color: #e11d48;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="btec.png" alt="BTEC Logo" class="login-logo">
+        <div class="login-title">Đăng Nhập</div>
+        <div id="login-error" class="login-error"></div>
+        <form id="login-form" autocomplete="off">
+            <label for="email" class="login-label">Email</label>
+            <input type="email" id="email" name="email" required class="login-input" placeholder="Nhập email của bạn">
+            <label for="password" class="login-label">Mật khẩu</label>
+            <input type="password" id="password" name="password" required class="login-input" placeholder="Nhập mật khẩu">
+            <button type="submit" class="login-btn">Đăng Nhập</button>
+        </form>
+        <div class="login-footer">
+            Bạn chưa có tài khoản?
+            <a href="register.html" class="login-link">Đăng ký ngay</a>
+            <br>
+            <a href="index.html" class="login-link" style="font-weight:400;font-size:0.97rem;display:inline-block;margin-top:8px;">
+                &larr; Quay về trang chủ
+            </a>
+        </div>
+        <div class="login-divider">Hoặc đăng nhập bằng</div>
+        <div class="login-socials">
+            <button class="login-social-btn" title="Google"><i class="fab fa-google"></i></button>
+            <button class="login-social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></button>
+            <button class="login-social-btn" title="Apple"><i class="fab fa-apple"></i></button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+document.getElementById('login-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const errorDiv = document.getElementById('login-error');
+
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    const user = users.find(u => u.email === email && u.password === password);
+
+    if (user) {
+        errorDiv.textContent = 'Đăng nhập thành công!';
+        errorDiv.style.display = 'block';
+        errorDiv.style.color = '#16a34a'; // màu xanh lá
+        setTimeout(function() {
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            window.location.href = 'index.html';
+        }, 1200);
+    } else {
+        errorDiv.textContent = 'Email hoặc mật khẩu không đúng!';
+        errorDiv.style.display = 'block';
+        errorDiv.style.color = '#e11d48'; // màu đỏ
+    }
+});
+
+// Ẩn thông báo lỗi khi nhập lại
+document.getElementById('email').addEventListener('input', function() {
+    document.getElementById('login-error').style.display = 'none';
+});
+document.getElementById('password').addEventListener('input', function() {
+    document.getElementById('login-error').style.display = 'none';
+});
+</script>
+</body>
+</html>

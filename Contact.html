@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Liên hệ - FashionHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Menu điều hướng giống giaodien -->
+    <nav class="bg-white shadow-sm mb-4">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center h-16">
+            <a href="index.html" class="text-xl font-bold text-pink-600">FashionHub</a>
+            <div class="flex gap-6 items-center">
+                <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold">Trang chủ</a>
+                <a href="products.html" class="text-gray-700 hover:text-pink-600 font-semibold">Sản phẩm</a>
+                <a href="Collection.html" class="text-gray-700 hover:text-pink-600 font-semibold">Bộ sưu tập</a>
+                <a href="aboutus.html" class="text-gray-700 hover:text-pink-600 font-semibold">Về chúng tôi</a>
+                <a href="contact.html" class="text-gray-700 hover:text-pink-600 font-semibold">Liên hệ</a>
+                <a href="login.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="login-link">Đăng nhập</a>
+                <a href="register.html" class="text-gray-700 hover:text-pink-600 font-semibold" id="register-link">Đăng ký</a>
+                <span id="user-name" class="font-bold text-pink-600 ml-4 hidden"></span>
+                <button id="logout-btn" class="bg-pink-500 text-white px-3 py-1 rounded font-semibold text-sm hover:bg-pink-600 ml-2 hidden">Đăng xuất</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-4xl mx-auto bg-white rounded-xl shadow p-8 my-8">
+        <h2 class="text-3xl font-bold text-pink-600 mb-6 text-center">Liên hệ với FashionHub</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Thông tin liên hệ -->
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <i class="fas fa-map-marker-alt text-pink-500 text-xl mr-3"></i>
+                    <span class="text-gray-700">123 , Cầu Giấy, TP. Hà Nội</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-envelope text-pink-500 text-xl mr-3"></i>
+                    <span class="text-gray-700">contact@fashionhub.vn</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-phone text-pink-500 text-xl mr-3"></i>
+                    <span class="text-gray-700">999 999 999</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-facebook text-pink-500 text-xl mr-3"></i>
+                    <a href="#" class="text-gray-700 hover:underline">facebook.com/fashionhub</a>
+                </div>
+                <div class="flex items-center">
+                    <i class="fab fa-instagram text-pink-500 text-xl mr-3"></i>
+                    <a href="#" class="text-gray-700 hover:underline">instagram.com/fashionhub</a>
+                </div>
+            </div>
+            <!-- Form liên hệ -->
+            <form id="contact-form" class="space-y-4">
+                <div>
+                    <label for="name" class="block text-gray-700 font-semibold mb-1">Họ và tên</label>
+                    <input type="text" id="name" name="name" required class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-700 font-semibold mb-1">Email</label>
+                    <input type="email" id="email" name="email" required class="w-full border rounded px-3 py-2 focus:outline-pink-500">
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-700 font-semibold mb-1">Nội dung</label>
+                    <textarea id="message" name="message" rows="4" required class="w-full border rounded px-3 py-2 focus:outline-pink-500"></textarea>
+                </div>
+                <button type="submit" class="bg-pink-500 text-white px-6 py-2 rounded font-semibold hover:bg-pink-600">Gửi liên hệ</button>
+                <div id="contact-success" class="text-green-600 mt-2 hidden">Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất.</div>
+            </form>
+        </div>
+    </section>
+
+    <script>
+    // Hiển thị tên người dùng và nút đăng xuất
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const userName = document.getElementById('user-name');
+    const logoutBtn = document.getElementById('logout-btn');
+    const loginLink = document.getElementById('login-link');
+    const registerLink = document.getElementById('register-link');
+
+    if (currentUser) {
+        userName.textContent = currentUser.fullname;
+        userName.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        loginLink.classList.add('hidden');
+        registerLink.classList.add('hidden');
+    }
+
+    logoutBtn.addEventListener('click', function() {
+        localStorage.removeItem('currentUser');
+        window.location.href = "login.html";
+    });
+
+    // Xử lý form liên hệ
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('contact-success').classList.remove('hidden');
+        this.reset();
+    });
+    </script>
+</body>
+</html>
